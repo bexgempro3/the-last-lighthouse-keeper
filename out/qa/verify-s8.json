@@ -1,0 +1,15 @@
+{
+  "comp": "Film",
+  "quality": 90,
+  "motion": [
+    {
+      "sheet": "out/qa/motion-crank.jpg",
+      "scale": 0.5,
+      "frames": [50.0, 50.8, 51.6, 52.8, 54.0, 55.6]
+    }
+  ],
+  "closeups": {
+    "out": "out/qa/closeups",
+    "frames": [11.4, 53.6, 61.8, 70.5]
+  }
+}

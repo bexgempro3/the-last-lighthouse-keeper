@@ -160,7 +160,7 @@ export const WorldEnv: React.FC<WorldEnvProps> = ({ t, cameraPos }) => {
   oceanMat.uniforms.uBeamIntensity.value = bInt;
   oceanMat.uniforms.uCameraPos.value.copy(cameraPos);
   oceanMat.uniforms.uFogColor.value.copy(fogColor);
-  oceanMat.uniforms.uFogDensity.value = 0.0082 - dawn * 0.0022;
+  oceanMat.uniforms.uFogDensity.value = 0.009 - dawn * 0.0018;
 
   skyMat.uniforms.uDawn.value = dawn;
   skyMat.uniforms.uLightning.value = lightning;
@@ -246,17 +246,17 @@ export const WorldEnv: React.FC<WorldEnvProps> = ({ t, cameraPos }) => {
 
   return (
     <group name="WorldEnv">
-      <fogExp2 attach="fog" args={[fogColor.getStyle(), 0.0082 - dawn * 0.0022]} />
+      <fogExp2 attach="fog" args={[fogColor.getStyle(), 0.009 - dawn * 0.0018]} />
       <color attach="background" args={[fogColor.getStyle()]} />
 
       {/* Storm -> Dawn Sky Dome */}
       <mesh material={skyMat}>
-        <sphereGeometry args={[280, 32, 20]} />
+        <sphereGeometry args={[460, 32, 20]} />
       </mesh>
 
-      {/* Gerstner-Wave Storm Ocean */}
+      {/* Gerstner-Wave Storm Ocean (vast radius melts seamlessly into horizon fog) */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={oceanMat}>
-        <planeGeometry args={[520, 520, 140, 140]} />
+        <planeGeometry args={[920, 920, 160, 160]} />
       </mesh>
 
       {/* Wind-slanted Falling Rain Streaks */}

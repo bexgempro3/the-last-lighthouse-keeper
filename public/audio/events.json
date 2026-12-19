@@ -1,0 +1,488 @@
+{
+  "dur": 75,
+  "ev": [
+    {
+      "t": 0,
+      "d": 14.9,
+      "type": "amb_storm",
+      "v": 0.95
+    },
+    {
+      "t": 2.1,
+      "type": "wave_slam",
+      "v": 0.72,
+      "pan": -0.35
+    },
+    {
+      "t": 5.4,
+      "type": "wave_slam",
+      "v": 0.65,
+      "pan": 0.3
+    },
+    {
+      "t": 7.4,
+      "type": "lightning_crack",
+      "v": 0.72,
+      "pan": 0.3
+    },
+    {
+      "t": 7.8500000000000005,
+      "type": "thunder_boom",
+      "v": 0.92,
+      "pan": 0.25
+    },
+    {
+      "t": 10,
+      "d": 4,
+      "type": "wind_gust",
+      "v": 0.75,
+      "pan": -0.25
+    },
+    {
+      "t": 10.6,
+      "type": "wave_slam",
+      "v": 0.92,
+      "pan": -0.25
+    },
+    {
+      "t": 13.2,
+      "type": "wave_slam",
+      "v": 0.78,
+      "pan": 0.2
+    },
+    {
+      "t": 14.2,
+      "d": 14.4,
+      "type": "amb_interior",
+      "v": 0.82
+    },
+    {
+      "t": 14.5,
+      "d": 13.8,
+      "type": "burner_hum",
+      "v": 0.36
+    },
+    {
+      "t": 14.7,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 15.22,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 15.74,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 16.26,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 16.78,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 17.3,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 17.82,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 18.34,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 18.86,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 19.38,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 19.9,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 20.42,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 20.94,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 21.46,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 21.98,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 22.5,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 23.02,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 23.54,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 24.06,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 24.58,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 25.1,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 25.62,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 26.14,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 26.66,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 27.18,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 27.7,
+      "type": "clockwork_tick",
+      "v": 0.46,
+      "pan": 0.15
+    },
+    {
+      "t": 28,
+      "d": 15.1,
+      "type": "amb_storm",
+      "v": 1
+    },
+    {
+      "t": 29,
+      "d": 5.5,
+      "type": "wind_gust",
+      "v": 0.92,
+      "pan": 0.2
+    },
+    {
+      "t": 29.8,
+      "type": "wave_slam",
+      "v": 0.68,
+      "pan": -0.4
+    },
+    {
+      "t": 36.8,
+      "type": "wave_slam",
+      "v": 0.84,
+      "pan": 0.15
+    },
+    {
+      "t": 39.6,
+      "type": "foghorn",
+      "v": 0.78,
+      "pan": -0.35
+    },
+    {
+      "t": 40.9,
+      "type": "wave_slam",
+      "v": 0.76,
+      "pan": -0.25
+    },
+    {
+      "t": 42.6,
+      "d": 16.2,
+      "type": "amb_interior",
+      "v": 0.92
+    },
+    {
+      "t": 43,
+      "type": "clockwork_tick",
+      "v": 0.52,
+      "pan": 0.15
+    },
+    {
+      "t": 43.15,
+      "type": "lightning_crack",
+      "v": 1,
+      "pan": -0.15
+    },
+    {
+      "t": 43.52,
+      "type": "clockwork_tick",
+      "v": 0.52,
+      "pan": 0.15
+    },
+    {
+      "t": 43.75,
+      "type": "thunder_boom",
+      "v": 1,
+      "pan": -0.1
+    },
+    {
+      "t": 43.78,
+      "type": "gear_jam",
+      "v": 0.96,
+      "pan": 0.18
+    },
+    {
+      "t": 44.1,
+      "type": "beam_dim",
+      "v": 0.75,
+      "pan": 0
+    },
+    {
+      "t": 48.2,
+      "d": 10.2,
+      "type": "burner_hum",
+      "v": 0.44
+    },
+    {
+      "t": 49.6,
+      "type": "crank_ratchet",
+      "v": 0.58,
+      "pan": 0.12
+    },
+    {
+      "t": 50.65,
+      "type": "crank_ratchet",
+      "v": 0.6163636363636363,
+      "pan": 0.12
+    },
+    {
+      "t": 51.55,
+      "type": "crank_ratchet",
+      "v": 0.6527272727272727,
+      "pan": 0.12
+    },
+    {
+      "t": 52.35,
+      "type": "crank_ratchet",
+      "v": 0.6890909090909091,
+      "pan": 0.12
+    },
+    {
+      "t": 53.05,
+      "type": "crank_ratchet",
+      "v": 0.7254545454545455,
+      "pan": 0.12
+    },
+    {
+      "t": 53.7,
+      "type": "crank_ratchet",
+      "v": 0.7618181818181817,
+      "pan": 0.12
+    },
+    {
+      "t": 54.3,
+      "type": "crank_ratchet",
+      "v": 0.7981818181818181,
+      "pan": 0.12
+    },
+    {
+      "t": 54.85,
+      "type": "crank_ratchet",
+      "v": 0.8345454545454545,
+      "pan": 0.12
+    },
+    {
+      "t": 55.38,
+      "type": "crank_ratchet",
+      "v": 0.8709090909090909,
+      "pan": 0.12
+    },
+    {
+      "t": 55.88,
+      "type": "crank_ratchet",
+      "v": 0.9072727272727272,
+      "pan": 0.12
+    },
+    {
+      "t": 56.35,
+      "type": "crank_ratchet",
+      "v": 0.9436363636363636,
+      "pan": 0.12
+    },
+    {
+      "t": 56.5,
+      "type": "beam_flare",
+      "d": 2.6,
+      "v": 0.92,
+      "pan": 0
+    },
+    {
+      "t": 56.82,
+      "type": "crank_ratchet",
+      "v": 0.98,
+      "pan": 0.12
+    },
+    {
+      "t": 58.1,
+      "d": 9.4,
+      "type": "amb_storm",
+      "v": 0.8
+    },
+    {
+      "t": 60.4,
+      "type": "wave_slam",
+      "v": 0.72,
+      "pan": 0.22
+    },
+    {
+      "t": 63.4,
+      "type": "foghorn_answer",
+      "v": 0.68,
+      "pan": 0.28
+    },
+    {
+      "t": 64.5,
+      "type": "wave_slam",
+      "v": 0.56,
+      "pan": -0.18
+    },
+    {
+      "t": 66.5,
+      "d": 8.5,
+      "type": "amb_dawn",
+      "v": 0.68
+    },
+    {
+      "t": 68.5,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 69.12,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 69.2,
+      "type": "seabird",
+      "v": 0.34,
+      "pan": 0.42
+    },
+    {
+      "t": 69.74,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 70.36,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 70.98,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 71.6,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 72.1,
+      "type": "seabird",
+      "v": 0.28,
+      "pan": -0.32
+    },
+    {
+      "t": 72.22,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 72.84,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 73.46,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    },
+    {
+      "t": 74.08,
+      "type": "clockwork_tick",
+      "v": 0.26,
+      "pan": 0
+    }
+  ]
+}

@@ -52,12 +52,12 @@ function getCameraState(t: number): CamState {
       };
     }
     case "S2": {
-      // Sweeping crane push up wet basalt cliff past jetty to entry door
+      // Sweeping crane push up wet basalt cliff past jetty & tower flank
       const e = smoothstep(0, 1, p);
       return {
-        pos: [lerp(-18.5, -10.5, e), lerp(4.2, 10.6, e), lerp(18.5, 12.2, e)],
-        target: [lerp(-2.5, 0, e), lerp(2.8, 12.8, e), lerp(2.5, 0, e)],
-        fov: 44,
+        pos: [lerp(-22.5, -14.5, e), lerp(5.4, 11.4, e), lerp(22.0, 15.8, e)],
+        target: [lerp(-2.0, 0, e), lerp(4.2, 13.8, e), lerp(2.0, 0, e)],
+        fov: 46,
       };
     }
     case "S3": {
@@ -105,12 +105,12 @@ function getCameraState(t: number): CamState {
       };
     }
     case "S8": {
-      // Dynamic low-angle interior push toward keeper cranking manual lever
+      // Dynamic interior push safely inside parapet (r <= 2.4m, well above 21.15m parapet wall)
       const e = smoothstep(0, 1, p);
       return {
-        pos: [lerp(2.35, 1.95, e), lerp(20.95, 21.25, e), lerp(2.2, 1.75, e)],
-        target: [1.35, 21.25, 0.05],
-        fov: 46,
+        pos: [lerp(1.48, 1.32, e), lerp(21.72, 21.56, e), lerp(1.98, 1.68, e)],
+        target: [1.34, 21.22, -0.32],
+        fov: 52,
       };
     }
     case "S9": {
@@ -146,7 +146,7 @@ const CameraController: React.FC<{ cam: CamState }> = ({ cam }) => {
     c.position.set(cam.pos[0], safeY, cam.pos[2]);
     c.fov = cam.fov;
     c.near = 0.1;
-    c.far = 420;
+    c.far = 700;
     c.updateProjectionMatrix();
     c.lookAt(cam.target[0], cam.target[1], cam.target[2]);
   }, [camera, cam]);
@@ -194,8 +194,8 @@ export const FilmScene: React.FC<FilmSceneProps> = ({ enableAudio = true }) => {
   } else if (shot.id === "S8") {
     showKeeper = true;
     keeperPose = "crank";
-    keeperPos = [1.55, TOWER_DECK_Y + 0.06, -0.52];
-    keeperRot = [0, 0.25, 0];
+    keeperPos = [1.58, TOWER_DECK_Y + 0.06, -0.45];
+    keeperRot = [0, 0.08, 0];
   }
 
   // Dynamic storm moonlight vs pre-dawn horizon break

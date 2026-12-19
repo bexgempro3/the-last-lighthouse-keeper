@@ -121,8 +121,63 @@ jobs:
           path: chunks/chunk-${{ matrix.idx }}.mp4
           retention-days: 1
 
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: inputs.audio_enabled == 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & Python audio deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q numpy scipy soundfile
+
+      - name: Install npm deps for events.mjs
+        run: npm install --no-audit --no-fund
+
+      - name: Export events.json from src/timeline.ts
+        run: node scripts/events.mjs . --out public/audio/events.json
+
+      - name: Fetch 12 CC0 SFX clips via sfx.mjs
+        run: |
+          mkdir -p public/audio/sfx
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/222/222468_4055259-hq.mp3" --out public/audio/sfx/sea_furious.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/77/77468_94000-hq.mp3" --out public/audio/sfx/sea_calm.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/249/249414_3675511-hq.mp3" --trim 0:5 --out public/audio/sfx/wave_slam.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/467/467326_6597506-hq.mp3" --out public/audio/sfx/rain_wind.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/236/236292_3840145-hq.mp3" --out public/audio/sfx/rain_glass.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/134/134908_2464429-hq.mp3" --out public/audio/sfx/wind_gust.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/505/505113_9395330-hq.mp3" --trim 0:7 --out public/audio/sfx/thunder.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/459/459998_6253486-hq.mp3" --trim 0:1.2 --out public/audio/sfx/clockwork.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/136/136768_2482480-hq.mp3" --out public/audio/sfx/mech_clank.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/551/551497_1282865-hq.mp3" --trim 0:0.9 --out public/audio/sfx/ratchet.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/37/37915_211893-hq.mp3" --out public/audio/sfx/foghorn.wav
+          node scripts/sfx.mjs get --url "https://cdn.freesound.org/previews/263/263786_1474204-hq.mp3" --out public/audio/sfx/seagull.wav
+
+      - name: Mix hybrid soundtrack (audio/mix.py)
+        run: python3 audio/mix.py
+
+      - name: Upload mixed audio artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-audio
+          retention-days: 1
+          path: |
+            public/audio/mix.wav
+            public/audio/events.json
+
   merge:
-    needs: [bundle, render]
+    needs: [bundle, render, audio]
+    if: ${{ !cancelled() && needs.bundle.result == 'success' && needs.render.result == 'success' && (needs.audio.result == 'success' || needs.audio.result == 'skipped') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -139,6 +194,13 @@ jobs:
           pattern: chunk-*
           path: chunks
           merge-multiple: true
+
+      - name: Download mixed audio artifact
+        if: needs.audio.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: film-audio
+          path: public/audio
 
       - name: Concatenate chunks losslessly
         run: |
