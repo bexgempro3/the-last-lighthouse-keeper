@@ -11,10 +11,10 @@ import { StormBoat } from "../assets/StormBoat";
 import { HEIGHT, WIDTH } from "../timeline";
 import { ProceduralIBL } from "./WorldEnv";
 
-export interface AssetQAProps {
+export type AssetQAProps = {
   asset?: string;
   view?: string;
-}
+};
 
 const CameraRig: React.FC<{ pos: [number, number, number]; target: [number, number, number]; fov?: number }> = ({
   pos,

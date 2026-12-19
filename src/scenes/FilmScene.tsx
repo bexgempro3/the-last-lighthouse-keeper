@@ -153,9 +153,9 @@ const CameraController: React.FC<{ cam: CamState }> = ({ cam }) => {
   return null;
 };
 
-export interface FilmSceneProps {
+export type FilmSceneProps = {
   enableAudio?: boolean;
-}
+};
 
 export const FilmScene: React.FC<FilmSceneProps> = ({ enableAudio = true }) => {
   const frame = useCurrentFrame();

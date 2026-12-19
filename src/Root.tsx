@@ -4,14 +4,14 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import React from "react";
 import { Composition } from "remotion";
-import { AssetQAProps, AssetQAScene } from "./scenes/AssetQAScene";
-import { FilmScene, FilmSceneProps } from "./scenes/FilmScene";
+import { AssetQAScene } from "./scenes/AssetQAScene";
+import { FilmScene } from "./scenes/FilmScene";
 import { FPS, HEIGHT, TOTAL_FRAMES, WIDTH } from "./timeline";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition<any, FilmSceneProps>
+      <Composition
         id="Film"
         component={FilmScene}
         durationInFrames={TOTAL_FRAMES}
@@ -20,7 +20,7 @@ export const RemotionRoot: React.FC = () => {
         height={HEIGHT}
         defaultProps={{ enableAudio: false }}
       />
-      <Composition<any, AssetQAProps>
+      <Composition
         id="AssetQA"
         component={AssetQAScene}
         durationInFrames={1}
