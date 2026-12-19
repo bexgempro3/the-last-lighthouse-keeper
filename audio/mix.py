@@ -97,7 +97,7 @@ def build_ambience(e: dict, rng: np.random.Generator) -> np.ndarray | None:
             bed += _fit_loop(rain, d) * 0.55
         if np.max(np.abs(bed)) < 1e-4:
             bed = stereo_wide(lp(brown(d, rng=rng), 650), 12.0) * 0.4
-        return fade(hp(bed, 45), fi=0.38, fo=0.52)
+        return fade(hp(bed, 45), fade_in=0.38, fade_out=0.52)
 
     if etype == "amb_interior":
         glass = _safe_load("rain_glass", pitch=0.96)
@@ -106,12 +106,12 @@ def build_ambience(e: dict, rng: np.random.Generator) -> np.ndarray | None:
         else:
             bed = stereo_wide(lp(pink(d, rng=rng), 1200), 8.0) * 0.35
         bed = room(bed, size=0.28, mix=0.28, damp=0.65)
-        return fade(hp(bed, 60), fi=0.28, fo=0.38)
+        return fade(hp(bed, 60), fade_in=0.28, fade_out=0.38)
 
     if etype == "amb_dawn":
         calm = _safe_load("sea_calm", pitch=0.95)
         bed = _fit_loop(lp(calm, 4200), d) * 0.65 if calm is not None else stereo_wide(lp(pink(d, rng=rng), 1800), 10.0) * 0.28
-        return fade(hp(bed, 50), fi=0.65, fo=0.85)
+        return fade(hp(bed, 50), fade_in=0.65, fade_out=0.85)
     return None
 
 

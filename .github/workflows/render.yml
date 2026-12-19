@@ -57,7 +57,6 @@ jobs:
               const end = Math.min(total - 1, start + per - 1);
               items.push({ idx: String(i).padStart(2, "0"), start, end });
             }
-            const fs = require("fs");
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: items })}\n`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `total_frames=${total}\n`);
             console.log("Chunks:", JSON.stringify(items));
