@@ -11,31 +11,51 @@ import {
 export function groundY(x: number, z: number): number {
   const r = Math.hypot(x, z);
   const angle = Math.atan2(z, x);
-  // Subtle organic basalt outcrop lobes
   const lobe =
-    Math.sin(angle * 3 + 0.6) * 1.15 +
-    Math.cos(angle * 5 - 1.2) * 0.62 +
-    Math.sin(angle * 2 - 0.3) * 0.78;
-  const effR = r + lobe * 0.9;
+    Math.sin(angle * 3 + 0.6) * 1.35 +
+    Math.cos(angle * 5 - 1.2) * 0.78 +
+    Math.sin(angle * 7 + 2.1) * 0.34;
+  const effR = r + lobe * 0.95;
 
-  // Flat engineered granite pad for the lighthouse tower (r <= 5.2m)
   if (r <= 5.2) return 4.2;
 
-  const t = Math.max(0, Math.min(1, (effR - 5.2) / 9.2));
-  // Terraced stepped drop from 4.2m down to submerged -3.6m
-  const drop = 4.2 - Math.pow(t, 1.55) * 7.8;
+  const t = Math.max(0, Math.min(1, (effR - 5.2) / 9.8));
+  // Stratified basalt shelf steps instead of a smooth dome mound
+  const rawDrop = 4.2 - Math.pow(t, 1.35) * 7.8;
+  const terrace = Math.floor(rawDrop * 1.25) / 1.25;
+  const stepBlend = rawDrop * 0.62 + terrace * 0.38;
   const crag =
-    Math.sin(x * 0.55 + z * 0.35) * 0.38 +
-    Math.cos(x * 0.95 - z * 0.8) * 0.22 +
-    Math.sin(r * 1.4) * 0.16;
-  const cragMask = Math.min(1, Math.max(0, (r - 5.2) / 3.0)) * (1 - Math.max(0, (r - 13.5) / 6.0));
-  return drop + crag * cragMask;
+    Math.sin(x * 0.72 + z * 0.48) * 0.46 +
+    Math.cos(x * 1.25 - z * 1.05) * 0.28 +
+    Math.sin(r * 1.85) * 0.18;
+  const cragMask = Math.min(1, Math.max(0, (r - 5.2) / 2.2)) * (1 - Math.max(0, (r - 14.5) / 5.0));
+  return stepBlend + crag * cragMask;
+}
+
+/** Deterministic angular columnar basalt sea stack geometry */
+function buildBasaltStackGeo(seed: number, radius: number, height: number): THREE.BufferGeometry {
+  const geo = new THREE.CylinderGeometry(radius * 0.56, radius * 1.18, height, 7, 5);
+  const pos = geo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const hNorm = (y + height * 0.5) / height;
+    const j = Math.sin(x * 2.1 + seed) * Math.cos(z * 1.9 - seed * 0.7) * 0.24 * (1 - hNorm * 0.3);
+    const ledge = Math.floor(hNorm * 4) * 0.06;
+    pos.setX(i, x * (1 + j + ledge));
+    pos.setZ(i, z * (1 - j * 0.6 + ledge));
+    if (hNorm > 0.88) {
+      pos.setY(i, y + Math.sin(x * 3.4 + seed) * 0.28);
+    }
+  }
+  const nonIndexed = geo.toNonIndexed();
+  nonIndexed.computeVertexNormals();
+  return nonIndexed;
 }
 
 interface SeaCliffProps {
-  /** Simulation time in seconds (drives grass wind sway) */
   t?: number;
-  /** Storm strength 0..1 */
   storm?: number;
 }
 
@@ -49,48 +69,65 @@ export const SeaCliff: React.FC<SeaCliffProps> = ({ t = 0, storm = 1.0 }) => {
     []
   );
 
-  // Sculpted high-resolution basalt island mesh driven directly by groundY(x, z)
+  // Sculpted angular flat-faceted basalt crag island
   const cliffGeo = useMemo(() => {
-    const geo = new THREE.PlaneGeometry(36, 36, 68, 68);
+    const geo = new THREE.PlaneGeometry(36, 36, 46, 46);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position as THREE.BufferAttribute;
-    const colors = new Float32Array(pos.count * 3);
-    const cHigh = new THREE.Color("#3b444d");
-    const cMid = new THREE.Color("#252d35");
-    const cWet = new THREE.Color("#0e1318");
-    const tmp = new THREE.Color();
-
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i);
       const z = pos.getZ(i);
-      const y = groundY(x, z);
-      pos.setY(i, y);
+      pos.setY(i, groundY(x, z));
+    }
+    const faceted = geo.toNonIndexed();
+    const fPos = faceted.attributes.position as THREE.BufferAttribute;
+    const colors = new Float32Array(fPos.count * 3);
+    const cHigh = new THREE.Color("#636e77");
+    const cMid = new THREE.Color("#424d57");
+    const cWet = new THREE.Color("#232c35");
+    const tmp = new THREE.Color();
 
-      // Tide-line darkening below y = 1.8m
+    for (let i = 0; i < fPos.count; i++) {
+      const x = fPos.getX(i);
+      const y = fPos.getY(i);
+      const z = fPos.getZ(i);
+      const lichen = Math.max(0, Math.sin(x * 0.8 + z * 0.6)) * 0.14;
       if (y < 1.8) {
-        tmp.copy(cWet).lerp(cMid, Math.max(0, (y + 2.2) / 4.0));
+        tmp.copy(cWet).lerp(cMid, Math.max(0, (y + 2.0) / 3.8));
       } else {
-        tmp.copy(cMid).lerp(cHigh, Math.min(1, (y - 1.8) / 2.6));
+        tmp.copy(cMid).lerp(cHigh, Math.min(1, (y - 1.8) / 2.6 + lichen));
       }
       colors[i * 3] = tmp.r;
       colors[i * 3 + 1] = tmp.g;
       colors[i * 3 + 2] = tmp.b;
     }
-    geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    geo.computeVertexNormals();
-    return geo;
+    faceted.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    faceted.computeVertexNormals();
+    return faceted;
   }, []);
 
   const basaltMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
         map: basalt.map,
-        roughnessMap: basalt.roughnessMap,
         bumpMap: basalt.bumpMap,
-        bumpScale: 0.14,
+        bumpScale: 0.16,
         vertexColors: true,
-        roughness: 0.42,
-        metalness: 0.08,
+        roughness: 0.86, // matte craggy Atlantic basalt, never mirror-shiny plastic
+        metalness: 0.04,
+      }),
+    [basalt]
+  );
+
+  const stackMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: basalt.map,
+        bumpMap: basalt.bumpMap,
+        bumpScale: 0.18,
+        color: "#525e68",
+        roughness: 0.88,
+        metalness: 0.04,
       }),
     [basalt]
   );
@@ -101,9 +138,9 @@ export const SeaCliff: React.FC<SeaCliffProps> = ({ t = 0, storm = 1.0 }) => {
         map: granite.map,
         roughnessMap: granite.roughnessMap,
         bumpMap: granite.bumpMap,
-        bumpScale: 0.05,
-        color: "#8f928d",
-        roughness: 0.78,
+        bumpScale: 0.06,
+        color: "#989b95",
+        roughness: 0.84,
       }),
     [granite]
   );
@@ -115,7 +152,8 @@ export const SeaCliff: React.FC<SeaCliffProps> = ({ t = 0, storm = 1.0 }) => {
         roughnessMap: timber.roughnessMap,
         bumpMap: timber.bumpMap,
         bumpScale: 0.06,
-        roughness: 0.62,
+        color: "#6b5442",
+        roughness: 0.78,
       }),
     [timber]
   );
@@ -133,164 +171,168 @@ export const SeaCliff: React.FC<SeaCliffProps> = ({ t = 0, storm = 1.0 }) => {
   const grassMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: PALETTE.grassMuted,
-        roughness: 0.88,
+        color: "#4a5841",
+        roughness: 0.92,
         side: THREE.DoubleSide,
       }),
     []
   );
 
-  // Secondary rocky sea stacks flanking the main island
-  const seaStacks = useMemo(
+  // Clustered columnar angular basalt sea stacks
+  const seaStackGroups = useMemo(
     () => [
-      { pos: [14.5, -0.4, -7.8] as [number, number, number], scale: [3.2, 4.2, 2.8] as [number, number, number], rot: 0.4 },
-      { pos: [-16.2, -0.8, -5.5] as [number, number, number], scale: [2.6, 3.1, 2.4] as [number, number, number], rot: 1.7 },
-      { pos: [9.8, -1.0, 12.2] as [number, number, number], scale: [2.9, 2.4, 2.2] as [number, number, number], rot: 2.3 },
-      { pos: [-9.2, -0.9, -13.5] as [number, number, number], scale: [3.6, 2.8, 3.0] as [number, number, number], rot: 0.9 },
+      { pos: [14.2, -0.3, -7.2] as [number, number, number], r: 2.3, h: 6.4, seed: 1.1 },
+      { pos: [16.4, -0.8, -5.6] as [number, number, number], r: 1.6, h: 4.1, seed: 2.4 },
+      { pos: [-15.8, -0.5, -5.8] as [number, number, number], r: 2.0, h: 5.2, seed: 3.7 },
+      { pos: [-17.6, -1.0, -4.0] as [number, number, number], r: 1.3, h: 3.2, seed: 4.9 },
+      { pos: [9.8, -0.9, 12.2] as [number, number, number], r: 1.9, h: 3.8, seed: 5.5 },
+      { pos: [-8.8, -0.7, -13.2] as [number, number, number], r: 2.4, h: 4.6, seed: 6.8 },
     ],
     []
   );
 
-  // Coastal grass tuft positions clinging to rock ledges above tide line
+  const stackGeos = useMemo(
+    () => seaStackGroups.map((s) => buildBasaltStackGeo(s.seed, s.r, s.h)),
+    [seaStackGroups]
+  );
+
+  // Multi-blade flat grass clumps (never single cones)
   const grassTufts = useMemo(() => {
     const pts: Array<{ x: number; y: number; z: number; yaw: number; s: number; phase: number }> = [];
-    for (let i = 0; i < 36; i++) {
-      const a = (i / 36) * Math.PI * 2 + (i % 3) * 0.11;
-      const r = 5.4 + (i % 5) * 0.65;
+    for (let i = 0; i < 32; i++) {
+      const a = (i / 32) * Math.PI * 2 + (i % 3) * 0.13;
+      const r = 5.45 + (i % 5) * 0.52;
       const x = Math.cos(a) * r;
       const z = Math.sin(a) * r;
       const y = groundY(x, z);
-      if (y > 2.2) {
-        pts.push({ x, y: y - 0.04, z, yaw: a * 1.7, s: 0.65 + (i % 4) * 0.18, phase: i * 0.83 });
+      if (y > 2.35) {
+        pts.push({ x, y: y - 0.06, z, yaw: a * 1.9, s: 0.72 + (i % 4) * 0.16, phase: i * 0.91 });
       }
     }
     return pts;
   }, []);
 
-  // Curved seawall stones wrapping tower base rim
-  const wallAngles = useMemo(() => Array.from({ length: 14 }, (_, i) => -0.6 + (i / 13) * Math.PI * 1.15), []);
+  const bladeGeo = useMemo(() => {
+    const s = new THREE.Shape();
+    s.moveTo(-0.045, 0);
+    s.lineTo(0.045, 0);
+    s.quadraticCurveTo(0.055, 0.32, 0.01, 0.62);
+    s.quadraticCurveTo(-0.03, 0.32, -0.045, 0);
+    return new THREE.ShapeGeometry(s);
+  }, []);
 
-  // Jetty planks & pilings extending toward -X/+Z
-  const jettyPlanks = useMemo(() => Array.from({ length: 14 }, (_, i) => i * 0.44), []);
+  const wallAngles = useMemo(() => Array.from({ length: 16 }, (_, i) => -0.5 + (i / 15) * Math.PI * 1.25), []);
+  const jettyPlanks = useMemo(() => Array.from({ length: 15 }, (_, i) => i * 0.42), []);
   const pilingXs = [0.6, 2.6, 4.6, 5.8];
 
   return (
     <group name="SeaCliff">
-      {/* Main terraced basalt cliff terrain */}
+      {/* Main stratified flat-faceted basalt cliff */}
       <mesh geometry={cliffGeo} material={basaltMat} receiveShadow castShadow />
 
       {/* Circular dressed granite tower foundation apron */}
-      <mesh position={[0, 4.08, 0]} material={graniteMat} receiveShadow castShadow>
-        <cylinderGeometry args={[5.15, 5.48, 0.56, 36]} />
+      <mesh position={[0, 4.05, 0]} material={graniteMat} receiveShadow castShadow>
+        <cylinderGeometry args={[5.15, 5.52, 0.62, 36]} />
       </mesh>
 
       {/* Curved stone retaining seawall with coping caps */}
       {wallAngles.map((a, idx) => (
         <group key={idx} rotation={[0, a, 0]}>
           <mesh position={[5.25, 4.55, 0]} material={graniteMat} castShadow receiveShadow>
-            <boxGeometry args={[0.42, 0.85, 1.38]} />
+            <boxGeometry args={[0.44, 0.88, 1.38]} />
           </mesh>
-          <mesh position={[5.25, 5.02, 0]} material={graniteMat} castShadow>
-            <boxGeometry args={[0.52, 0.14, 1.44]} />
+          <mesh position={[5.25, 5.04, 0]} material={graniteMat} castShadow>
+            <boxGeometry args={[0.56, 0.14, 1.46]} />
           </mesh>
         </group>
       ))}
 
-      {/* Flanking jagged sea stacks rising from surf */}
-      {seaStacks.map((st, idx) => (
+      {/* Angular Columnar Basalt Sea Stacks */}
+      {seaStackGroups.map((st, idx) => (
         <mesh
           key={idx}
-          position={st.pos}
-          rotation={[0.08, st.rot, -0.06]}
-          scale={st.scale}
-          material={basaltMat}
+          geometry={stackGeos[idx]}
+          position={[st.pos[0], st.pos[1] + st.h * 0.36, st.pos[2]]}
+          rotation={[0.04, st.seed, -0.05]}
+          material={stackMat}
           castShadow
           receiveShadow
-        >
-          <dodecahedronGeometry args={[1, 1]} />
-        </mesh>
+        />
       ))}
 
-      {/* Seawall stone stair flight descending toward landing jetty */}
+      {/* Seawall stone stair flight descending cleanly to timber landing jetty */}
       <group rotation={[0, Math.PI * 0.72, 0]}>
         {Array.from({ length: 8 }, (_, i) => (
           <mesh
             key={i}
-            position={[0, 3.88 - i * 0.32, 5.4 + i * 0.52]}
+            position={[0, 3.88 - i * 0.32, 5.35 + i * 0.52]}
             material={graniteMat}
             castShadow
             receiveShadow
           >
-            <boxGeometry args={[1.65, 0.36, 0.58]} />
+            <boxGeometry args={[1.68, 0.38, 0.6]} />
           </mesh>
         ))}
-        {/* Iron stair handrail */}
         {[-0.78, 0.78].map((rx, sIdx) => (
-          <mesh key={sIdx} position={[rx, 3.45, 7.25]} rotation={[0.56, 0, 0]} material={ironMat}>
+          <mesh key={sIdx} position={[rx, 3.45, 7.22]} rotation={[0.56, 0, 0]} material={ironMat}>
             <cylinderGeometry args={[0.032, 0.032, 4.9, 8]} />
           </mesh>
         ))}
       </group>
 
-      {/* Timber Landing Jetty Stub with pilings, cross-bracing, mooring bollard & rope */}
-      <group position={[-4.8, 1.55, 5.1]} rotation={[0, Math.PI * 0.72, 0]}>
-        {/* Longitudinal timber stringer beams */}
+      {/* Timber Landing Jetty connecting straight into stair bottom */}
+      <group position={[-6.2, 1.56, 5.0]} rotation={[0, Math.PI * 0.72, 0]}>
         {[-0.72, 0.72].map((bx, idx) => (
-          <mesh key={idx} position={[0, -0.08, 3.0]} material={timberMat} castShadow receiveShadow>
-            <boxGeometry args={[0.18, 0.22, 6.2]} />
+          <mesh key={idx} position={[0, -0.08, 3.05]} material={timberMat} castShadow receiveShadow>
+            <boxGeometry args={[0.18, 0.22, 6.4]} />
           </mesh>
         ))}
-        {/* Individual deck planks */}
         {jettyPlanks.map((pz, idx) => (
-          <mesh key={idx} position={[0, 0.06, pz + 0.25]} material={timberMat} receiveShadow castShadow>
-            <boxGeometry args={[1.92, 0.09, 0.36]} />
+          <mesh key={idx} position={[0, 0.06, pz + 0.15]} material={timberMat} receiveShadow castShadow>
+            <boxGeometry args={[1.95, 0.09, 0.35]} />
           </mesh>
         ))}
-        {/* Vertical pilings + diagonal iron tie-bracing + iron cap bands */}
         {pilingXs.map((pz, idx) => (
           <React.Fragment key={idx}>
             {[-0.86, 0.86].map((px, pIdx) => (
-              <group key={pIdx} position={[px, -1.6, pz]}>
+              <group key={pIdx} position={[px, -1.65, pz]}>
                 <mesh material={timberMat} castShadow receiveShadow>
-                  <cylinderGeometry args={[0.16, 0.19, 4.4, 12]} />
+                  <cylinderGeometry args={[0.16, 0.19, 4.5, 10]} />
                 </mesh>
                 <mesh position={[0, 1.72, 0]} material={ironMat}>
-                  <cylinderGeometry args={[0.175, 0.175, 0.12, 12]} />
+                  <cylinderGeometry args={[0.18, 0.18, 0.12, 10]} />
                 </mesh>
               </group>
             ))}
-            {/* Cross-brace */}
             <mesh position={[0, -0.95, pz]} rotation={[0, 0, 0.65]} material={timberMat}>
               <boxGeometry args={[0.12, 2.2, 0.12]} />
             </mesh>
           </React.Fragment>
         ))}
-        {/* Cast-iron mooring bollard & coiled hawser rope */}
-        <group position={[0.68, 0.11, 5.25]}>
+        {/* Cast-iron mooring bollard & coiled rope */}
+        <group position={[0.68, 0.11, 5.45]}>
           <mesh material={ironMat} castShadow>
-            <cylinderGeometry args={[0.13, 0.17, 0.42, 12]} />
+            <cylinderGeometry args={[0.13, 0.17, 0.44, 12]} />
           </mesh>
           <mesh position={[0, 0.22, 0]} material={ironMat}>
-            <cylinderGeometry args={[0.18, 0.18, 0.08, 12]} />
+            <cylinderGeometry args={[0.19, 0.19, 0.08, 12]} />
           </mesh>
           {[0.08, 0.14, 0.2].map((ry, rIdx) => (
             <mesh key={rIdx} position={[0, ry, 0]} rotation={[Math.PI / 2, 0, 0]}>
               <torusGeometry args={[0.165, 0.028, 6, 16]} />
-              <meshStandardMaterial color="#806b4e" roughness={0.92} />
+              <meshStandardMaterial color="#8c7352" roughness={0.92} />
             </mesh>
           ))}
         </group>
       </group>
 
-      {/* Wind-bent Coastal Grass Tufts */}
+      {/* Wind-bent Multi-Blade Coastal Grass Clumps */}
       {grassTufts.map((g, idx) => {
-        const sway = (0.14 + storm * 0.34) * (0.65 + 0.35 * Math.sin(t * 4.8 + g.phase));
+        const sway = (0.18 + storm * 0.36) * (0.65 + 0.35 * Math.sin(t * 4.8 + g.phase));
         return (
           <group key={idx} position={[g.x, g.y, g.z]} rotation={[0, g.yaw, sway]} scale={g.s}>
-            {[-0.18, 0, 0.2].map((rot, bIdx) => (
-              <mesh key={bIdx} position={[bIdx * 0.04 - 0.04, 0.22, 0]} rotation={[0, rot, rot * 0.5]} material={grassMat}>
-                <coneGeometry args={[0.075, 0.52, 4]} />
-              </mesh>
+            {[0, 0.9, 1.85, 2.7].map((ry, bIdx) => (
+              <mesh key={bIdx} geometry={bladeGeo} material={grassMat} rotation={[0.15, ry, (bIdx - 1.5) * 0.18]} />
             ))}
           </group>
         );

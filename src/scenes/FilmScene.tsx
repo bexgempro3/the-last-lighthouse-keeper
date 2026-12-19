@@ -61,12 +61,12 @@ function getCameraState(t: number): CamState {
       };
     }
     case "S3": {
-      // Thermal cut into lantern room seen through rain-streaked glass (50mm)
+      // Thermal cut into lantern room framed cleanly through a single open pane (no center mullion)
       const e = smoothstep(0, 1, p);
       return {
-        pos: [lerp(-4.35, -3.1, e), lerp(22.4, 22.9, e), lerp(3.4, 4.3, e)],
-        target: [0.0, 22.35, 0.0],
-        fov: 38,
+        pos: [lerp(-2.25, -1.7, e), lerp(22.35, 22.75, e), lerp(4.15, 4.45, e)],
+        target: [0.0, 22.45, 0.0],
+        fov: 40,
       };
     }
     case "S4": {
@@ -204,7 +204,6 @@ export const FilmScene: React.FC<FilmSceneProps> = ({ enableAudio = true }) => {
   if (lightning > 0.05) {
     moonColor.lerp(new THREE.Color(PALETTE.lightning), lightning * 0.92);
   }
-  const moonIntensity = lerp(1.45, 2.25, dawn) + lightning * 4.2;
 
   // Dynamic warm tungsten interior light synced to mantle state
   const mantleLightColor = bInt < 0.35 ? "#ff7730" : PALETTE.beamGold;
@@ -232,14 +231,14 @@ export const FilmScene: React.FC<FilmSceneProps> = ({ enableAudio = true }) => {
         {/* Exterior Cool Storm Key / Dawn Break + Restrained Hemisphere Fill */}
         <hemisphereLight
           args={[
-            dawn > 0.3 ? "#8ea0ae" : PALETTE.hemiSky,
-            PALETTE.hemiGround,
-            isInteriorShot ? 0.26 : 0.44 + dawn * 0.28 + lightning * 0.5,
+            dawn > 0.3 ? "#a4b3bf" : "#6286a3",
+            "#1c232b",
+            isInteriorShot ? 0.32 : 0.68 + dawn * 0.24 + lightning * 0.5,
           ]}
         />
         <directionalLight
-          position={[lerp(-28, 32, dawn), lerp(36, 18, dawn), -34]}
-          intensity={moonIntensity}
+          position={[lerp(-28, 32, dawn), lerp(36, 18, dawn), lerp(18, -34, dawn)]}
+          intensity={lerp(1.9, 2.35, dawn) + lightning * 4.2}
           color={moonColor}
           castShadow
           shadow-mapSize-width={2048}

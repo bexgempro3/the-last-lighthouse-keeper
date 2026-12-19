@@ -97,10 +97,10 @@ export const AssetQAScene: React.FC<AssetQAProps> = ({ asset = "lighthouse", vie
         <CameraRig pos={camSpec.pos} target={camSpec.target} fov={camSpec.fov} />
 
         {/* Neutral studio 3-point lighting for honest silhouette & material audit */}
-        <hemisphereLight args={["#c8d8e6", "#2a2e33", 0.72]} />
+        <hemisphereLight args={["#d6e4f0", "#3a424c", 0.92]} />
         <directionalLight
           position={[18, 28, 22]}
-          intensity={2.2}
+          intensity={2.4}
           color="#fff4e6"
           castShadow
           shadow-mapSize-width={2048}
@@ -108,7 +108,7 @@ export const AssetQAScene: React.FC<AssetQAProps> = ({ asset = "lighthouse", vie
           shadow-bias={-0.0004}
           shadow-normalBias={0.025}
         />
-        <directionalLight position={[-16, 12, -14]} intensity={0.85} color="#a4c2de" />
+        <directionalLight position={[-16, 12, -14]} intensity={1.15} color="#b4d0e8" />
 
         {/* Subtle neutral floor disc */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>

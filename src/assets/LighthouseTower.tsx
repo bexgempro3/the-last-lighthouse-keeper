@@ -21,6 +21,7 @@ interface LighthouseTowerProps {
 
 export const TOWER_DECK_Y = 20.0;
 export const CUPOLA_BASE_Y = 23.85;
+const LOCAL_CUPOLA_Y = 19.65; // relative to baseY (15.8 deck + 3.85 lantern enclosure)
 
 export const LighthouseTower: React.FC<LighthouseTowerProps> = ({
   baseY = 4.2,
@@ -433,7 +434,7 @@ export const LighthouseTower: React.FC<LighthouseTowerProps> = ({
 
       {/* Oxidized Verdigris Copper Cupola Dome, Ribs, Ventilator Ball & Lightning Rod */}
       {includeCupola && (
-        <group position={[0, CUPOLA_BASE_Y - baseY, 0]}>
+        <group position={[0, LOCAL_CUPOLA_Y, 0]}>
           {/* Gutter ring under cupola */}
           <mesh position={[0, 0.06, 0]} material={copperMat} castShadow>
             <cylinderGeometry args={[3.28, 3.04, 0.18, 40]} />

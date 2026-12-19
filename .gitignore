@@ -1,6 +1,7 @@
 node_modules/
 build/
 .sfx-cache/
+public/audio/sfx/
 out/*.mp4
 out/lookdev/*.jpg
 out/qa/**/*.jpg

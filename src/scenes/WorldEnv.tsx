@@ -224,7 +224,24 @@ export const WorldEnv: React.FC<WorldEnvProps> = ({ t, cameraPos }) => {
     return { ...w, dt, p: dt / 2.2 };
   }).filter(Boolean) as Array<{ t: number; v: number; pan: number; dt: number; p: number }>;
 
-  // Distant coastal seabirds emerging during calm dawn (S10)
+  // Soft procedural mist-puff texture for wave-slam sea spray (never solid bubble spheres)
+  const sprayTex = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = 128;
+    c.height = 128;
+    const ctx = c.getContext("2d")!;
+    const g = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+    g.addColorStop(0, "rgba(220,236,244,0.85)");
+    g.addColorStop(0.45, "rgba(190,214,228,0.42)");
+    g.addColorStop(1, "rgba(170,198,214,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }, []);
+
+  // Calm dawn seabirds emerging in S10
   const birds = dawn > 0.25 ? [0, 1, 2, 3, 4] : [];
 
   return (
@@ -245,40 +262,50 @@ export const WorldEnv: React.FC<WorldEnvProps> = ({ t, cameraPos }) => {
       {/* Wind-slanted Falling Rain Streaks */}
       <instancedMesh ref={rainRef} args={[rainGeo, rainMat, rainDrops.length]} frustumCulled={false} />
 
-      {/* Sea-spray splash plumes erupting on cliff wall impacts */}
+      {/* Layered soft mist sea-spray fans erupting on cliff wall impacts */}
       {activeSplashes.map((sp, idx) => {
         const ang = sp.pan * 2.2 + Math.PI * 0.65;
-        const r = 12.2;
+        const r = 12.6;
         const x = Math.cos(ang) * r;
         const z = Math.sin(ang) * r;
-        const h = (1 - Math.pow(sp.p - 0.35, 2) * 2.2) * (6.5 * sp.v);
-        const op = Math.max(0, (1 - sp.p) * 0.48 * sp.v);
+        const rise = (1 - Math.pow(sp.p - 0.3, 2) * 2.0) * (7.2 * sp.v);
+        const op = Math.max(0, (1 - sp.p) * 0.38 * sp.v);
         return (
-          <group key={idx} position={[x, Math.max(0.5, h * 0.5), z]}>
-            <mesh scale={[2.2 + sp.p * 3.8, Math.max(0.5, h), 2.2 + sp.p * 3.8]}>
-              <sphereGeometry args={[1, 12, 10]} />
-              <meshBasicMaterial color={PALETTE.seaFoam} transparent opacity={op} depthWrite={false} />
-            </mesh>
+          <group key={idx} position={[x, 0.2, z]}>
+            {[0, 1, 2, 3, 4].map((pIdx) => {
+              const ox = (pIdx - 2) * (1.2 + sp.p * 1.9);
+              const oy = Math.max(0.6, rise * (0.45 + (pIdx % 3) * 0.24));
+              const sz = 2.8 + sp.p * 4.5 + (pIdx % 2) * 1.2;
+              return (
+                <sprite key={pIdx} position={[ox, oy, (pIdx - 2) * 0.7]} scale={[sz, sz * 1.25, 1]}>
+                  <spriteMaterial map={sprayTex} color={PALETTE.seaFoam} transparent opacity={op} depthWrite={false} />
+                </sprite>
+              );
+            })}
           </group>
         );
       })}
 
-      {/* Calm Dawn Seabird Silhouettes */}
+      {/* Calm Dawn Swept-Wing Seabird Silhouettes */}
       {birds.map((bi) => {
-        const bx = -24 + ((t - 62) * 3.1 + bi * 5.2);
-        const by = 16.5 + bi * 1.4 + Math.sin(t * 2.4 + bi) * 0.8;
-        const bz = -36 - bi * 3.5;
-        const flap = Math.sin(t * 6.5 + bi * 1.7) * 0.42;
+        const bx = -22 + (t - 62) * 3.0 + bi * 5.8;
+        const by = 16.5 + bi * 1.5 + Math.sin(t * 2.2 + bi) * 0.75;
+        const bz = -36 - bi * 3.4;
+        const flap = Math.sin(t * 5.8 + bi * 1.9) * 0.36;
         return (
-          <group key={bi} position={[bx, by, bz]}>
-            <mesh position={[-0.45, flap * 0.3, 0]} rotation={[0, 0, flap]}>
-              <boxGeometry args={[0.9, 0.08, 0.24]} />
-              <meshBasicMaterial color="#1a222a" />
-            </mesh>
-            <mesh position={[0.45, flap * 0.3, 0]} rotation={[0, 0, -flap]}>
-              <boxGeometry args={[0.9, 0.08, 0.24]} />
-              <meshBasicMaterial color="#1a222a" />
-            </mesh>
+          <group key={bi} position={[bx, by, bz]} rotation={[0, -0.35, 0]}>
+            {[-1, 1].map((side) => (
+              <group key={side} rotation={[0, side * 0.28, side * flap]}>
+                <mesh position={[side * 0.35, 0.08, 0]} rotation={[0, 0, side * 0.24]}>
+                  <boxGeometry args={[0.72, 0.055, 0.14]} />
+                  <meshBasicMaterial color="#1d262e" />
+                </mesh>
+                <mesh position={[side * 0.85, 0.06, -0.1]} rotation={[0, side * -0.22, side * -0.32]}>
+                  <boxGeometry args={[0.52, 0.042, 0.1]} />
+                  <meshBasicMaterial color="#1d262e" />
+                </mesh>
+              </group>
+            ))}
           </group>
         );
       })}

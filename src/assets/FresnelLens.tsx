@@ -210,21 +210,21 @@ export const FresnelLens: React.FC<FresnelLensProps> = ({
         <mesh rotation={[0, 0, Math.PI / 2]} material={ironMat} castShadow>
           <cylinderGeometry args={[0.065, 0.065, 0.56, 16]} />
         </mesh>
-        {/* Small bevel pinion meshing with rotating crown gear */}
-        <group position={[-0.22, 0.08, 0]} rotation={[angle * 4.0, 0, Math.PI / 2]}>
+        {/* Small bevel pinion meshing visibly with rotating crown gear */}
+        <group position={[-0.08, 0.18, 0]} rotation={[angle * 4.0, 0, Math.PI / 2]}>
           <mesh material={brassMat} castShadow>
-            <cylinderGeometry args={[0.16, 0.21, 0.12, 16]} />
+            <cylinderGeometry args={[0.17, 0.23, 0.13, 18]} />
           </mesh>
-          {Array.from({ length: 12 }, (_, i) => {
-            const a = (i / 12) * Math.PI * 2;
+          {Array.from({ length: 14 }, (_, i) => {
+            const a = (i / 14) * Math.PI * 2;
             return (
               <mesh
                 key={i}
-                position={[Math.cos(a) * 0.18, 0.02, Math.sin(a) * 0.18]}
+                position={[Math.cos(a) * 0.21, 0.01, Math.sin(a) * 0.21]}
                 rotation={[0, -a, 0]}
                 material={brassMat}
               >
-                <boxGeometry args={[0.045, 0.11, 0.042]} />
+                <boxGeometry args={[0.05, 0.12, 0.044]} />
               </mesh>
             );
           })}
@@ -334,19 +334,19 @@ export const FresnelLens: React.FC<FresnelLensProps> = ({
 
       {/* Rotating Bivalve Fresnel Drum + Crown Gear */}
       <group position={[0, 2.55, 0]} rotation={[0, angle, 0]}>
-        {/* Toothed bevel crown gear ring underneath drum */}
-        <group position={[0, -1.04, 0]}>
+        {/* Toothed bevel crown gear ring exposed clearly above pedestal lip */}
+        <group position={[0, -0.94, 0]}>
           <mesh material={brassMat} castShadow>
-            <cylinderGeometry args={[1.04, 1.08, 0.12, 40]} />
+            <cylinderGeometry args={[1.12, 1.17, 0.14, 44]} />
           </mesh>
           {crownTeeth.map((ta, idx) => (
             <mesh
               key={idx}
-              position={[Math.cos(ta) * 1.05, -0.05, Math.sin(ta) * 1.05]}
+              position={[Math.cos(ta) * 1.15, -0.04, Math.sin(ta) * 1.15]}
               rotation={[0, -ta, 0]}
               material={brassMat}
             >
-              <boxGeometry args={[0.075, 0.085, 0.055]} />
+              <boxGeometry args={[0.095, 0.11, 0.062]} />
             </mesh>
           ))}
         </group>

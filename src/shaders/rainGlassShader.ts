@@ -50,7 +50,7 @@ void main() {
   vec3 glassTint = vec3(0.45, 0.58, 0.66);
   vec3 warmTint = vec3(1.0, 0.76, 0.40);
   vec3 col = mix(glassTint, warmTint, streaks * 0.55 * uWarmGlow + fresnel * 0.25 * uWarmGlow);
-  float alpha = clamp(0.11 + fresnel * 0.26 + streaks * 0.28, 0.0, 0.65);
+  float alpha = clamp(0.08 + fresnel * 0.22 + streaks * 0.19, 0.0, 0.52);
 
   gl_FragColor = vec4(col, alpha);
 }
