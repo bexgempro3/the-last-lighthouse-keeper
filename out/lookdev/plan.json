@@ -1,0 +1,47 @@
+{
+  "comp": "Film",
+  "assetComp": "AssetQA",
+  "quality": 90,
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [3.5, 17.2, 23.0, 71.0]
+  },
+  "assets": [
+    {
+      "asset": "lighthouse",
+      "sheet": "out/lookdev/assets-lighthouse.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "fresnel",
+      "sheet": "out/lookdev/assets-fresnel.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "lanternRoom",
+      "sheet": "out/lookdev/assets-lanternRoom.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "seaCliff",
+      "sheet": "out/lookdev/assets-seaCliff.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "stormBoat",
+      "sheet": "out/lookdev/assets-stormBoat.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    },
+    {
+      "asset": "keeper",
+      "sheet": "out/lookdev/assets-keeper.jpg",
+      "views": ["front", "three-quarter", "side", "detail"],
+      "scale": 0.5
+    }
+  ]
+}

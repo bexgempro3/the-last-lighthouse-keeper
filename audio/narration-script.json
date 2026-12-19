@@ -1,0 +1,38 @@
+{
+  "voice": "Gacrux",
+  "defaultStyle": "measured weathered low documentary",
+  "scenes": [
+    {
+      "text": "Forty miles off the mainland, a tower of cut granite refuses the dark.",
+      "style": "quiet steady weathered"
+    },
+    {
+      "text": "<long pause> Every four seconds, a ring of French glass turns two tons of sea air into gold.",
+      "style": "intimate mechanical awe"
+    },
+    {
+      "text": "<long pause> Brass teeth bite iron. Mercury holds the drum level. <short pause> All night, gravity keeps the lamp alive.",
+      "style": "close hushed precision"
+    },
+    {
+      "text": "<long pause> Out beyond the reef, someone is running blind toward stone.",
+      "style": "tense low distant"
+    },
+    {
+      "text": "<long pause> Then the gale shakes the crown wheel free.",
+      "style": "stark breathless warning"
+    },
+    {
+      "text": "<short pause> No backup motor waits downstairs. Only iron, rope, and a keeper's shoulder.",
+      "style": "urgent gritty resolve"
+    },
+    {
+      "text": "<long pause> Hold the beam on the headland until her wake clears the foam.",
+      "style": "relieved steady warmth"
+    },
+    {
+      "text": "<long pause> When dawn finally splits the cloud line, the glass is still turning.",
+      "style": "calm lingering quiet"
+    }
+  ]
+}

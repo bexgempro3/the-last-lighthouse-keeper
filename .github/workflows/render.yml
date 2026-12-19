@@ -1,0 +1,196 @@
+name: Render Film
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "Number of parallel render chunks (max 16)"
+        required: false
+        default: "16"
+      crf:
+        description: "H.264 CRF quality"
+        required: false
+        default: "23"
+      audio_enabled:
+        description: "Mux public/audio/mix.wav with EBU R128 loudnorm"
+        required: false
+        default: "true"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Bundle Remotion project once
+        run: npx remotion bundle src/index.ts --out-dir=build
+
+      - name: Compute chunk matrix
+        id: plan
+        run: |
+          node -e '
+            const fs = require("fs");
+            const tl = fs.readFileSync("src/timeline.ts", "utf8");
+            const fpsM = tl.match(/export const FPS = (\d+)/);
+            const durM = tl.match(/export const DUR = ([\d.]+)/);
+            const total = Math.ceil((durM ? Number(durM[1]) : 75) * (fpsM ? Number(fpsM[1]) : 24));
+            const requested = Math.max(1, Math.min(16, Number("${{ inputs.chunks || 16 }}")));
+            const per = Math.ceil(total / requested);
+            const items = [];
+            for (let i = 0; i < requested; i++) {
+              const start = i * per;
+              if (start >= total) break;
+              const end = Math.min(total - 1, start + per - 1);
+              items.push({ idx: String(i).padStart(2, "0"), start, end });
+            }
+            const fs = require("fs");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `matrix=${JSON.stringify({ include: items })}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `total_frames=${total}\n`);
+            console.log("Chunks:", JSON.stringify(items));
+          '
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-build
+          path: build
+          retention-days: 1
+
+  render:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJson(needs.bundle.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Download bundle artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: remotion-build
+          path: build
+
+      - name: Install Chromium shared libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libxrandr2 libxkbcommon0 libpango-1.0-0 libcairo2 libcups2 libdrm2 libxdamage1 libxfixes3 libxcomposite1 libatk-bridge2.0-0 libgtk-3-0 libasound2t64 || sudo apt-get install -y -qq libasound2
+
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Render chunk ${{ matrix.idx }} (${{ matrix.start }}-${{ matrix.end }})
+        run: |
+          mkdir -p chunks
+          npx remotion render build Film "chunks/chunk-${{ matrix.idx }}.mp4" \
+            --frames="${{ matrix.start }}-${{ matrix.end }}" \
+            --codec=h264 \
+            --pixel-format=yuv420p \
+            --crf="${{ inputs.crf || 23 }}" \
+            --gl=swangle \
+            --concurrency=2 \
+            --muted
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.idx }}
+          path: chunks/chunk-${{ matrix.idx }}.mp4
+          retention-days: 1
+
+  merge:
+    needs: [bundle, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Download all chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
+
+      - name: Concatenate chunks losslessly
+        run: |
+          ls -1 chunks/chunk-*.mp4 | sort | awk '{print "file \x27" $0 "\x27"}' > concat.txt
+          cat concat.txt
+          mkdir -p out
+          ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -c copy out/video_raw.mp4
+
+      - name: Mux audio with two-pass EBU R128 loudnorm (-14 LUFS)
+        run: |
+          if [ "${{ inputs.audio_enabled }}" = "true" ] && [ -f "public/audio/mix.wav" ]; then
+            STATS=$(ffmpeg -hide_banner -i public/audio/mix.wav -af loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json -f null - 2>&1)
+            AF=$(STATS="$STATS" python3 -c '
+          import json, math, os, re
+          m = re.search(r"\{\s*\"input_i\"[\s\S]*?\}", os.environ["STATS"])
+          if not m:
+              print("aformat=sample_rates=48000:channel_layouts=stereo,apad")
+          else:
+              j = json.loads(m.group(0))
+              ii = float(j["input_i"])
+              if not math.isfinite(ii) or ii <= -70:
+                  print("aformat=sample_rates=48000:channel_layouts=stereo,apad")
+              else:
+                  mi, mtp, mlra, mth, off = j["input_i"], j["input_tp"], j["input_lra"], j["input_thresh"], j["target_offset"]
+                  print(
+                      f"loudnorm=I=-14:TP=-1.0:LRA=11:linear=true"
+                      f":measured_I={mi}:measured_TP={mtp}"
+                      f":measured_LRA={mlra}:measured_thresh={mth}"
+                      f":offset={off},aformat=sample_rates=48000:channel_layouts=stereo,apad"
+                  )
+          ')
+            ffmpeg -y -loglevel error -i out/video_raw.mp4 -i public/audio/mix.wav \
+              -map 0:v:0 -map 1:a:0 -c:v copy \
+              -af "$AF" -c:a aac -b:a 128k -ar 48000 -ac 2 -shortest -movflags +faststart \
+              out/film.mp4
+          else
+            mv out/video_raw.mp4 out/film.mp4
+          fi
+
+      - name: Verify final MP4 (ffprobe + blackdetect + loudness)
+        run: |
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,sample_rate,channels \
+            -of json out/film.mp4
+          echo "--- blackdetect & loudness ---"
+          ffmpeg -i out/film.mp4 -vf "blackdetect=d=0.5:pix_th=0.05" \
+            -af "volumedetect,ebur128=framelog=quiet" -f null - 2>&1 \
+            | grep -E "black_start|max_volume|mean_volume|I:|Peak:" || true
+
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-final
+          path: out/film.mp4
+          retention-days: 1

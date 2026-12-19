@@ -1,0 +1,8 @@
+node_modules/
+build/
+.sfx-cache/
+out/*.mp4
+out/lookdev/*.jpg
+out/qa/**/*.jpg
+*.log
+.DS_Store

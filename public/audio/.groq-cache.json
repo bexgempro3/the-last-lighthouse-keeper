@@ -1,0 +1,802 @@
+{
+  "92a29a61aa3206a4": {
+    "data": {
+      "task": "transcribe",
+      "language": "English",
+      "duration": 71.690002432,
+      "text": " Forty miles off the mainland, a tower of cut granite refuses the dark. Every four seconds, a ring of French glass turns two tons of sea air into gold. Brass teeth bite iron. Mercury holds the drum level. All night, gravity keeps the lanch alive. Out beyond the reef, someone is running blind towards stone. Then the gale shakes the crown wheel free. No backup motor waits downstairs. Only iron, rope, and a keeper's shoulder. Hold the beam on the headland until her weight clears the foam. When dawn finally splits the cloud line, the glass is still turning.",
+      "words": [
+        {
+          "word": "Forty",
+          "start": 0.04,
+          "end": 0.46
+        },
+        {
+          "word": "miles",
+          "start": 0.46,
+          "end": 0.86
+        },
+        {
+          "word": "off",
+          "start": 0.86,
+          "end": 1.24
+        },
+        {
+          "word": "the",
+          "start": 1.24,
+          "end": 1.42
+        },
+        {
+          "word": "mainland,",
+          "start": 1.42,
+          "end": 2.94
+        },
+        {
+          "word": "a",
+          "start": 2.94,
+          "end": 3.04
+        },
+        {
+          "word": "tower",
+          "start": 3.04,
+          "end": 3.54
+        },
+        {
+          "word": "of",
+          "start": 3.54,
+          "end": 3.8
+        },
+        {
+          "word": "cut",
+          "start": 3.8,
+          "end": 4.18
+        },
+        {
+          "word": "granite",
+          "start": 4.18,
+          "end": 4.72
+        },
+        {
+          "word": "refuses",
+          "start": 4.72,
+          "end": 5.58
+        },
+        {
+          "word": "the",
+          "start": 5.58,
+          "end": 5.88
+        },
+        {
+          "word": "dark.",
+          "start": 5.88,
+          "end": 6.34
+        },
+        {
+          "word": "Every",
+          "start": 10.18,
+          "end": 10.5
+        },
+        {
+          "word": "four",
+          "start": 10.5,
+          "end": 10.9
+        },
+        {
+          "word": "seconds,",
+          "start": 10.9,
+          "end": 12.3
+        },
+        {
+          "word": "a",
+          "start": 12.3,
+          "end": 12.32
+        },
+        {
+          "word": "ring",
+          "start": 12.32,
+          "end": 12.66
+        },
+        {
+          "word": "of",
+          "start": 12.66,
+          "end": 12.82
+        },
+        {
+          "word": "French",
+          "start": 12.82,
+          "end": 13.24
+        },
+        {
+          "word": "glass",
+          "start": 13.24,
+          "end": 13.84
+        },
+        {
+          "word": "turns",
+          "start": 13.84,
+          "end": 14.28
+        },
+        {
+          "word": "two",
+          "start": 14.28,
+          "end": 14.74
+        },
+        {
+          "word": "tons",
+          "start": 14.74,
+          "end": 15.22
+        },
+        {
+          "word": "of",
+          "start": 15.22,
+          "end": 15.48
+        },
+        {
+          "word": "sea",
+          "start": 15.48,
+          "end": 15.9
+        },
+        {
+          "word": "air",
+          "start": 15.9,
+          "end": 16.32
+        },
+        {
+          "word": "into",
+          "start": 16.32,
+          "end": 16.92
+        },
+        {
+          "word": "gold.",
+          "start": 16.92,
+          "end": 17.42
+        },
+        {
+          "word": "Brass",
+          "start": 21.56,
+          "end": 21.92
+        },
+        {
+          "word": "teeth",
+          "start": 21.92,
+          "end": 22.34
+        },
+        {
+          "word": "bite",
+          "start": 22.34,
+          "end": 22.68
+        },
+        {
+          "word": "iron.",
+          "start": 22.68,
+          "end": 23.1
+        },
+        {
+          "word": "Mercury",
+          "start": 24.86,
+          "end": 25.3
+        },
+        {
+          "word": "holds",
+          "start": 25.3,
+          "end": 25.9
+        },
+        {
+          "word": "the",
+          "start": 25.9,
+          "end": 26.08
+        },
+        {
+          "word": "drum",
+          "start": 26.08,
+          "end": 26.36
+        },
+        {
+          "word": "level.",
+          "start": 26.36,
+          "end": 26.68
+        },
+        {
+          "word": "All",
+          "start": 28.42,
+          "end": 28.54
+        },
+        {
+          "word": "night,",
+          "start": 28.54,
+          "end": 29.76
+        },
+        {
+          "word": "gravity",
+          "start": 29.76,
+          "end": 29.98
+        },
+        {
+          "word": "keeps",
+          "start": 29.98,
+          "end": 30.4
+        },
+        {
+          "word": "the",
+          "start": 30.4,
+          "end": 30.64
+        },
+        {
+          "word": "lanch",
+          "start": 30.64,
+          "end": 30.76
+        },
+        {
+          "word": "alive.",
+          "start": 30.76,
+          "end": 31.78
+        },
+        {
+          "word": "Out",
+          "start": 35.76,
+          "end": 35.94
+        },
+        {
+          "word": "beyond",
+          "start": 35.94,
+          "end": 36.26
+        },
+        {
+          "word": "the",
+          "start": 36.26,
+          "end": 36.48
+        },
+        {
+          "word": "reef,",
+          "start": 36.48,
+          "end": 37.7
+        },
+        {
+          "word": "someone",
+          "start": 37.7,
+          "end": 37.8
+        },
+        {
+          "word": "is",
+          "start": 37.8,
+          "end": 38.06
+        },
+        {
+          "word": "running",
+          "start": 38.06,
+          "end": 38.44
+        },
+        {
+          "word": "blind",
+          "start": 38.44,
+          "end": 39.04
+        },
+        {
+          "word": "towards",
+          "start": 39.04,
+          "end": 39.56
+        },
+        {
+          "word": "stone.",
+          "start": 39.56,
+          "end": 39.96
+        },
+        {
+          "word": "Then",
+          "start": 43.2,
+          "end": 43.42
+        },
+        {
+          "word": "the",
+          "start": 43.42,
+          "end": 43.66
+        },
+        {
+          "word": "gale",
+          "start": 43.66,
+          "end": 44.02
+        },
+        {
+          "word": "shakes",
+          "start": 44.02,
+          "end": 44.52
+        },
+        {
+          "word": "the",
+          "start": 44.52,
+          "end": 44.74
+        },
+        {
+          "word": "crown",
+          "start": 44.74,
+          "end": 45.14
+        },
+        {
+          "word": "wheel",
+          "start": 45.14,
+          "end": 45.36
+        },
+        {
+          "word": "free.",
+          "start": 45.36,
+          "end": 45.74
+        },
+        {
+          "word": "No",
+          "start": 48.56,
+          "end": 48.82
+        },
+        {
+          "word": "backup",
+          "start": 48.82,
+          "end": 49.22
+        },
+        {
+          "word": "motor",
+          "start": 49.22,
+          "end": 49.54
+        },
+        {
+          "word": "waits",
+          "start": 49.54,
+          "end": 49.84
+        },
+        {
+          "word": "downstairs.",
+          "start": 49.84,
+          "end": 50.34
+        },
+        {
+          "word": "Only",
+          "start": 51.48,
+          "end": 51.72
+        },
+        {
+          "word": "iron,",
+          "start": 51.72,
+          "end": 53.22
+        },
+        {
+          "word": "rope,",
+          "start": 53.22,
+          "end": 54.24
+        },
+        {
+          "word": "and",
+          "start": 54.24,
+          "end": 54.36
+        },
+        {
+          "word": "a",
+          "start": 54.36,
+          "end": 54.48
+        },
+        {
+          "word": "keeper's",
+          "start": 54.48,
+          "end": 54.9
+        },
+        {
+          "word": "shoulder.",
+          "start": 54.9,
+          "end": 55.24
+        },
+        {
+          "word": "Hold",
+          "start": 58.66,
+          "end": 58.86
+        },
+        {
+          "word": "the",
+          "start": 58.86,
+          "end": 59.12
+        },
+        {
+          "word": "beam",
+          "start": 59.12,
+          "end": 59.4
+        },
+        {
+          "word": "on",
+          "start": 59.4,
+          "end": 59.56
+        },
+        {
+          "word": "the",
+          "start": 59.56,
+          "end": 59.72
+        },
+        {
+          "word": "headland",
+          "start": 59.72,
+          "end": 60.3
+        },
+        {
+          "word": "until",
+          "start": 60.3,
+          "end": 60.68
+        },
+        {
+          "word": "her",
+          "start": 60.68,
+          "end": 60.92
+        },
+        {
+          "word": "weight",
+          "start": 60.92,
+          "end": 61.26
+        },
+        {
+          "word": "clears",
+          "start": 61.26,
+          "end": 61.62
+        },
+        {
+          "word": "the",
+          "start": 61.62,
+          "end": 61.82
+        },
+        {
+          "word": "foam.",
+          "start": 61.82,
+          "end": 62.26
+        },
+        {
+          "word": "When",
+          "start": 67.24,
+          "end": 67.42
+        },
+        {
+          "word": "dawn",
+          "start": 67.42,
+          "end": 67.72
+        },
+        {
+          "word": "finally",
+          "start": 67.72,
+          "end": 68.26
+        },
+        {
+          "word": "splits",
+          "start": 68.26,
+          "end": 68.6
+        },
+        {
+          "word": "the",
+          "start": 68.6,
+          "end": 68.84
+        },
+        {
+          "word": "cloud",
+          "start": 68.84,
+          "end": 69.14
+        },
+        {
+          "word": "line,",
+          "start": 69.14,
+          "end": 70.28
+        },
+        {
+          "word": "the",
+          "start": 70.28,
+          "end": 70.42
+        },
+        {
+          "word": "glass",
+          "start": 70.42,
+          "end": 70.78
+        },
+        {
+          "word": "is",
+          "start": 70.78,
+          "end": 70.98
+        },
+        {
+          "word": "still",
+          "start": 70.98,
+          "end": 71.22
+        },
+        {
+          "word": "turning.",
+          "start": 71.22,
+          "end": 72.02
+        }
+      ],
+      "segments": [
+        {
+          "id": 0,
+          "seek": 0,
+          "start": 0,
+          "end": 6.3399997,
+          "text": " Forty miles off the mainland, a tower of cut granite refuses the dark.",
+          "tokens": [
+            50365,
+            11002,
+            88,
+            6193,
+            766,
+            264,
+            32365,
+            11,
+            257,
+            10567,
+            295,
+            1723,
+            9370,
+            642,
+            33222,
+            264,
+            2877,
+            13,
+            50682
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1834976,
+          "compression_ratio": 1.3877552,
+          "no_speech_prob": 0.00048804283
+        },
+        {
+          "id": 1,
+          "seek": 0,
+          "start": 9.559999,
+          "end": 17.52,
+          "text": " Every four seconds, a ring of French glass turns two tons of sea air into gold.",
+          "tokens": [
+            50843,
+            2048,
+            1451,
+            3949,
+            11,
+            257,
+            4875,
+            295,
+            5522,
+            4276,
+            4523,
+            732,
+            9131,
+            295,
+            4158,
+            1988,
+            666,
+            3821,
+            13,
+            51241
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1834976,
+          "compression_ratio": 1.3877552,
+          "no_speech_prob": 0.00048804283
+        },
+        {
+          "id": 2,
+          "seek": 0,
+          "start": 20.98,
+          "end": 23.16,
+          "text": " Brass teeth bite iron.",
+          "tokens": [
+            51414,
+            1603,
+            640,
+            7798,
+            7988,
+            6497,
+            13,
+            51523
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1834976,
+          "compression_ratio": 1.3877552,
+          "no_speech_prob": 0.00048804283
+        },
+        {
+          "id": 3,
+          "seek": 0,
+          "start": 24.76,
+          "end": 26.699999,
+          "text": " Mercury holds the drum level.",
+          "tokens": [
+            51603,
+            31780,
+            9190,
+            264,
+            10206,
+            1496,
+            13,
+            51700
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.1834976,
+          "compression_ratio": 1.3877552,
+          "no_speech_prob": 0.00048804283
+        },
+        {
+          "id": 4,
+          "seek": 2670,
+          "start": 26.699999,
+          "end": 31.3,
+          "text": " All night, gravity keeps the lanch alive.",
+          "tokens": [
+            50365,
+            1057,
+            1818,
+            11,
+            12110,
+            5965,
+            264,
+            287,
+            4778,
+            5465,
+            13,
+            50595
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.25872293,
+          "compression_ratio": 1.3788819,
+          "no_speech_prob": 0.0039482117
+        },
+        {
+          "id": 5,
+          "seek": 2670,
+          "start": 35.14,
+          "end": 40,
+          "text": " Out beyond the reef, someone is running blind towards stone.",
+          "tokens": [
+            50787,
+            5925,
+            4399,
+            264,
+            25345,
+            11,
+            1580,
+            307,
+            2614,
+            6865,
+            3030,
+            7581,
+            13,
+            51030
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.25872293,
+          "compression_ratio": 1.3788819,
+          "no_speech_prob": 0.0039482117
+        },
+        {
+          "id": 6,
+          "seek": 2670,
+          "start": 42.62,
+          "end": 45.76,
+          "text": " Then the gale shakes the crown wheel free.",
+          "tokens": [
+            51161,
+            1396,
+            264,
+            290,
+            1220,
+            37891,
+            264,
+            11841,
+            5589,
+            1737,
+            13,
+            51318
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.25872293,
+          "compression_ratio": 1.3788819,
+          "no_speech_prob": 0.0039482117
+        },
+        {
+          "id": 7,
+          "seek": 2670,
+          "start": 48,
+          "end": 50.42,
+          "text": " No backup motor waits downstairs.",
+          "tokens": [
+            51430,
+            883,
+            14807,
+            5932,
+            40597,
+            20148,
+            13,
+            51551
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.25872293,
+          "compression_ratio": 1.3788819,
+          "no_speech_prob": 0.0039482117
+        },
+        {
+          "id": 8,
+          "seek": 2670,
+          "start": 51.34,
+          "end": 55.26,
+          "text": " Only iron, rope, and a keeper's shoulder.",
+          "tokens": [
+            51597,
+            5686,
+            6497,
+            11,
+            13540,
+            11,
+            293,
+            257,
+            38709,
+            311,
+            7948,
+            13,
+            51793
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.25872293,
+          "compression_ratio": 1.3788819,
+          "no_speech_prob": 0.0039482117
+        },
+        {
+          "id": 9,
+          "seek": 5670,
+          "start": 56.699997,
+          "end": 62.319996,
+          "text": " Hold the beam on the headland until her weight clears the foam.",
+          "tokens": [
+            50365,
+            6962,
+            264,
+            14269,
+            322,
+            264,
+            1378,
+            1661,
+            1826,
+            720,
+            3364,
+            47033,
+            264,
+            12958,
+            13,
+            50646
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.20494825,
+          "compression_ratio": 1.2666667,
+          "no_speech_prob": 0.0009264946
+        },
+        {
+          "id": 10,
+          "seek": 5670,
+          "start": 67.06,
+          "end": 71.7,
+          "text": " When dawn finally splits the cloud line, the glass is still turning.",
+          "tokens": [
+            50883,
+            1133,
+            18192,
+            2721,
+            37741,
+            264,
+            4588,
+            1622,
+            11,
+            264,
+            4276,
+            307,
+            920,
+            6246,
+            13,
+            51115
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.20494825,
+          "compression_ratio": 1.2666667,
+          "no_speech_prob": 0.0009264946
+        }
+      ],
+      "x_groq": {
+        "id": "req_01ma618bt3eekaqxt02jvqy2zw"
+      }
+    },
+    "model": "whisper-large-v3"
+  }
+}

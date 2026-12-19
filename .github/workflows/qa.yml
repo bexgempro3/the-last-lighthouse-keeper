@@ -1,0 +1,65 @@
+name: QA & Style-Ref
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan | styleref"
+        required: true
+        default: "plan"
+      plan:
+        description: "Plan JSON path (for mode=plan)"
+        required: false
+        default: "out/lookdev/plan.json"
+      timestamps:
+        description: "Space-separated 4 timestamps (for mode=styleref)"
+        required: false
+        default: "2.5 19.5 40.2 57.2"
+      scale:
+        description: "Scale for style-ref sheet"
+        required: false
+        default: "0.75"
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install system deps (FFmpeg + Chromium libs)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libdbus-1-3 libatk1.0-0 libgbm1 libxrandr2 libxkbcommon0 libpango-1.0-0 libcairo2 libcups2 libdrm2 libxdamage1 libxfixes3 libxcomposite1 libatk-bridge2.0-0 libgtk-3-0 libasound2t64 || sudo apt-get install -y -qq libasound2
+
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Ensure Remotion headless browser
+        run: npx remotion browser ensure
+
+      - name: Run QA plan
+        if: inputs.mode == 'plan'
+        run: node scripts/qa.mjs . --plan "${{ inputs.plan }}" --gl swangle
+
+      - name: Generate style-ref.jpg
+        if: inputs.mode == 'styleref'
+        run: node scripts/qa.mjs . ${{ inputs.timestamps }} --scale "${{ inputs.scale }}" --sheet style-ref.jpg --gl swangle
+
+      - name: Upload QA outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-output
+          retention-days: 1
+          path: |
+            out/lookdev/*.jpg
+            out/qa/**/*.jpg
+            out/qa/*.jpg
+            style-ref.jpg
