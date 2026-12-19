@@ -31,6 +31,17 @@ export const KeeperFigure: React.FC<KeeperFigureProps> = ({
     []
   );
 
+  const hatMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: PALETTE.oilskin,
+        roughness: 0.44,
+        metalness: 0.05,
+        side: THREE.DoubleSide,
+      }),
+    []
+  );
+
   const coatDarkMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
@@ -150,12 +161,12 @@ export const KeeperFigure: React.FC<KeeperFigureProps> = ({
         <mesh geometry={coatGeo} scale={[1.05, 1.0, 0.88]} material={coatMat} castShadow receiveShadow />
         <mesh geometry={yokeGeo} scale={[1.08, 1.0, 0.92]} material={coatDarkMat} castShadow />
 
-        {/* Leather Belt & Brass Buckle */}
+        {/* Leather Belt & Brass Buckle (offset cleanly outside coat radius to prevent Z-fighting) */}
         <mesh position={[0, 0.2, 0]} scale={[1.05, 1, 0.89]} material={bootMat}>
-          <cylinderGeometry args={[0.242, 0.245, 0.072, 20]} />
+          <cylinderGeometry args={[0.264, 0.268, 0.078, 24]} />
         </mesh>
-        <mesh position={[0, 0.2, 0.215]} material={brassMat}>
-          <boxGeometry args={[0.082, 0.072, 0.032]} />
+        <mesh position={[0, 0.2, 0.236]} material={brassMat}>
+          <boxGeometry args={[0.082, 0.074, 0.032]} />
         </mesh>
 
         {/* Brass toggle buttons along front storm flap */}
@@ -188,7 +199,7 @@ export const KeeperFigure: React.FC<KeeperFigureProps> = ({
             position={[0, 0.1, -0.02]}
             rotation={[-0.14, 0, 0]}
             scale={[1.0, 1.0, 1.24]}
-            material={coatMat}
+            material={hatMat}
             castShadow
           />
         </group>

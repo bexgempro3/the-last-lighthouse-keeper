@@ -153,20 +153,20 @@ export const LanternRoom: React.FC<LanternRoomProps> = ({
             >
               <planeGeometry args={[paneWidth - 0.1, glassH - 0.1]} />
             </mesh>
-            {/* Diagonal storm wind-bracing crossbars */}
+            {/* Slim diagonal storm wind-bracing astragals */}
             <mesh
               position={[0, glassBottom + glassH * 0.5, radius * Math.cos(Math.PI / sides) + 0.015]}
               rotation={[0, 0, 0.78]}
-              material={ironMat}
+              material={parapetMat}
             >
-              <boxGeometry args={[0.032, 3.05, 0.032]} />
+              <boxGeometry args={[0.018, 3.05, 0.02]} />
             </mesh>
             <mesh
               position={[0, glassBottom + glassH * 0.5, radius * Math.cos(Math.PI / sides) + 0.015]}
               rotation={[0, 0, -0.78]}
-              material={ironMat}
+              material={parapetMat}
             >
-              <boxGeometry args={[0.032, 3.05, 0.032]} />
+              <boxGeometry args={[0.018, 3.05, 0.02]} />
             </mesh>
           </group>
         );
